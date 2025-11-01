@@ -1,0 +1,17 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+
+# Build output
+dist/
+.aws-sam/
+
+# OS/editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local test helper
+dev-runner.ts

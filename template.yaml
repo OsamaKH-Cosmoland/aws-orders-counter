@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Lambda that returns number of orders in MongoDB (via Secrets Manager)
+
+Parameters:
+  MongoSecretId:
+    Type: String
+    Default: prod/mongodb_uri
+    Description: Secrets Manager name or ARN for the MongoDB URI
+  MongoDbName:
+    Type: String
+    Default: ordersdb
+    Description: MongoDB database name
+  OrdersCollection:
+    Type: String
+    Default: orders
+    Description: MongoDB collection name
+
+Resources:
+  OrdersCounterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: orders-counter
+      Runtime: nodejs20.x
+      Handler: dist/handler.handler
+      Timeout: 10
+      MemorySize: 256
+      Architectures:
+        - x86_64
+      # Use the pre-created IAM role that has Secrets Manager + CloudWatch Logs permissions
+      Role: arn:aws:iam::414898492626:role/LambdaOrdersCounterRole
+      Environment:
+        Variables:
+          MONGODB_URI_SECRET_ID: !Ref MongoSecretId
+          MONGODB_DB_NAME: !Ref MongoDbName
+          ORDERS_COLLECTION: !Ref OrdersCollection
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /orders/count
+            Method: GET
+
+Outputs:
+  HttpApiUrl:
+    Description: Base URL for the HttpApi
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com'

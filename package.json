@@ -1,0 +1,23 @@
+{
+  "name": "aws-orders-counter",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "package": "sam package --template-file template.yaml --output-template-file packaged.yaml --s3-bucket $S3_BUCKET",
+    "deploy": "sam deploy --template-file packaged.yaml --stack-name orders-counter --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.620.0",
+    "mongodb": "^6.6.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.134",
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  },
+  "ts-node": {
+    "esm": true
+  }
+}

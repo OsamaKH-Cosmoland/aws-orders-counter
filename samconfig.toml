@@ -1,0 +1,13 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "orders-counter"
+resolve_s3 = true
+s3_prefix = "orders-counter"
+region = "eu-north-1"
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "MongoSecretId=\"prod/mongodb_uri\" MongoDbName=\"ordersdb\" OrdersCollection=\"orders\""
+image_repositories = []
+
+[default.global.parameters]
+region = "eu-north-1"
